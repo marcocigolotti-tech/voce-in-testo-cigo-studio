@@ -99,6 +99,18 @@ header::after{content:"";position:absolute;left:9%;right:9%;bottom:2px;height:1p
 .credit{color:#65536d}
 @media(max-width:760px){.dance-art{right:18px;top:10px;bottom:auto;width:92px;height:104px;opacity:.22}.brand,.credits-top{position:relative;z-index:1}}
 @media(max-width:420px){.dance-art{width:72px;height:84px;right:8px;top:8px;opacity:.17}}
+.degas-gallery{background:linear-gradient(135deg,#fffaf1,#fbf6fc);border-color:#e7d5ad}
+.gallery-intro{margin-bottom:16px}
+.gallery-intro p{margin:0;color:#5c5065;font-size:19px}
+.artworks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.artwork{min-width:0;margin:0;padding:10px;border:1px solid #e8d9c6;border-radius:16px;background:#fff;box-shadow:0 5px 16px #3920520a}
+.artwork img{display:block;width:100%;height:220px;object-fit:contain;object-position:center;background:linear-gradient(145deg,#f8f2f8,#fffaf1);border:1px solid #eee4e6;border-radius:11px}
+.artwork figcaption{padding:10px 3px 2px;font-size:17px;line-height:1.45}
+.artwork figcaption strong{display:block;color:#392052}
+.artwork-credit{display:block;margin-top:5px;color:#62566a;font-size:15px}
+.artwork-credit a{color:#68448b;text-decoration:underline;text-underline-offset:2px}
+@media(max-width:760px){.artworks{grid-template-columns:repeat(2,minmax(0,1fr))}.artwork img{height:210px}}
+@media(max-width:480px){.artworks{grid-template-columns:minmax(0,1fr)}.artwork img{height:240px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 @media print{body{background:white;color:#111;font-size:12pt}.wrap{max-width:none;padding:0}header,.welcome,.settings-card,.dictation-card,.read-card,.export-card,.credit,.text-tools,.format-tools,.step-title,.print-help,.card > .helper{display:none!important}.print-credit{display:block!important}.card{border:0;box-shadow:none;padding:0}.editor{border:0;min-height:0;padding:0;background:white;color:#111;font:16pt/1.55 Arial,sans-serif;overflow:visible}.print-title{display:block!important}}
 .print-title{display:none}
@@ -165,6 +177,15 @@ header::after{content:"";position:absolute;left:9%;right:9%;bottom:2px;height:1p
     <h2 class="step-title"><span class="step-number">5</span> Vuoi conservare il testo?</h2>
     <div class="actions"><button class="btn btn-main" id="wordBtn">⬇ Salva in Word</button><button class="btn btn-soft" id="pdfBtn">🖨 Salva in PDF</button></div>
     <p class="helper print-help" style="margin-top:10px">Per il PDF, nella finestra di stampa scegli “Salva come PDF”.</p>
+  </section>
+
+  <section class="card degas-gallery" aria-labelledby="galleryTitle">
+    <div class="gallery-intro"><h2 class="step-title" id="galleryTitle">Le ballerine di Degas</h2><p>Una piccola galleria d’arte per ispirare parole e fantasia.</p></div>
+    <div class="artworks">
+      <figure class="artwork"><img src="assets/degas-dance-class.jpg" alt="Ballerine durante una lezione di danza, in un dipinto di Edgar Degas" loading="lazy"><figcaption><strong>La classe di danza · 1874</strong><span class="artwork-credit">Edgar Degas · Metropolitan Museum of Art · CC0 · <a href="https://commons.wikimedia.org/wiki/File:Edgar_Degas_The_Dance_Class.jpg" target="_blank" rel="noopener">Fonte e crediti</a></span></figcaption></figure>
+      <figure class="artwork"><img src="assets/degas-ballerine-alla-sbarra.jpg" alt="Due ballerine si esercitano alla sbarra, dipinto di Edgar Degas" loading="lazy"><figcaption><strong>Ballerine alla sbarra · 1877</strong><span class="artwork-credit">Edgar Degas · Metropolitan Museum of Art · CC0 · <a href="https://commons.wikimedia.org/wiki/File:Dancers_Practicing_at_the_Barre_MET_DT840.jpg" target="_blank" rel="noopener">Fonte e crediti</a></span></figcaption></figure>
+      <figure class="artwork"><img src="assets/degas-ballerine-sul-palcoscenico.jpg" alt="Ballerine sul palcoscenico, dipinto di Edgar Degas" loading="lazy"><figcaption><strong>Ballerine sul palcoscenico · 1883</strong><span class="artwork-credit">Edgar Degas · Dallas Museum of Art · Public domain · <a href="https://commons.wikimedia.org/wiki/File:Degas_Ballet_Dancers_on_the_Stage.jpg" target="_blank" rel="noopener">Fonte e crediti</a></span></figcaption></figure>
+    </div>
   </section>
 </main>
 <footer class="credit">Creato con il supporto di AI<br><strong>Prof. Marco Cigolotti · CIGO STUDIO</strong></footer>

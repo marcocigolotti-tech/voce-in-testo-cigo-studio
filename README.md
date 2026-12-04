@@ -18,6 +18,7 @@ Web app multilingue per dettare, scrivere, correggere e ascoltare testi. L’int
 - Layout responsive: la larghezza e la disposizione dei comandi si adattano a computer, tablet, iPad e telefono.
 - Lettura ad alta voce nella lingua scelta, con velocità lenta, tranquilla o normale e comandi di pausa, ripresa e arresto.
 - Esportazione in Word (`.docx`) con formattazione e stampa o salvataggio in PDF.
+- Galleria di tre opere di Edgar Degas con didascalie e crediti delle immagini.
 - Crediti e stemma di Prof. Marco Cigolotti · CIGO STUDIO nella testata e nei documenti.
 
 ## Pubblicazione su GitHub Pages
