@@ -10,25 +10,24 @@ Web app multilingue per dettare, scrivere, correggere e ascoltare testi. L’int
 
 ## Funzioni
 
+- Messaggio vocale iniziale: «Ciao Sara, oggi che lingua vuoi utilizzare?» e selezione della lingua.
 - Dettatura con scelta manuale della lingua: italiano, inglese (USA e Regno Unito), francese, spagnolo, tedesco, portoghese, arabo, cinese, giapponese e russo.
-- Schermata guidata con istruzioni brevi e pulsanti ampi, utilizzabili anche su tablet e telefono.
-- Testo modificabile direttamente nell’area di scrittura.
+- Testo modificabile e formattabile con grassetto, corsivo, sottolineato, titolo, dimensione e colore.
 - Caratteri grandi: 30 px all’apertura, regolabili da 24 a 48 px.
 - Lettura ad alta voce nella lingua scelta, con velocità lenta, tranquilla o normale e comandi di pausa, ripresa e arresto.
-- Esportazione del testo in Word (`.docx`) e stampa o salvataggio in PDF.
-- Conteggio parole e conferme testuali dopo le azioni principali.
-- Impaginazione adattabile a computer, tablet e telefono; animazioni ridotte quando il dispositivo lo richiede.
+- Esportazione in Word (`.docx`) con formattazione e stampa o salvataggio in PDF.
+- Schermata guidata con istruzioni brevi, pulsanti grandi e conferme testuali dopo le azioni principali.
+- Impaginazione adattabile a computer, tablet e telefono.
 
 ## Pubblicazione su GitHub Pages
 
-1. Crea un repository GitHub con il nome `voce-in-testo-cigo-studio`.
-2. Carica nella cartella principale i file `index.html` e `README.md` contenuti nel pacchetto ZIP.
-3. Apri **Settings → Pages**.
-4. In **Build and deployment**, seleziona la pubblicazione dal branch principale e dalla cartella `/ (root)`, poi salva.
-5. Apri il link GitHub Pages generato e consenti l’accesso al microfono quando il browser lo richiede.
+1. Apri **Settings → Pages**.
+2. In **Build and deployment**, seleziona la pubblicazione dal branch `main` e dalla cartella `/ (root)`, poi salva.
+3. Apri il link GitHub Pages generato e consenti l’accesso al microfono quando il browser lo richiede.
 
 ## Note d’uso
 
+- Il browser può bloccare la riproduzione audio automatica finché l’utente non tocca la pagina. Per questo la domanda iniziale parte dal pulsante **“Ascolta e scegli la lingua”**.
 - La dettatura è fornita dal browser e il supporto varia in base al browser e al dispositivo. La lingua va scelta manualmente prima di parlare.
 - La dettatura richiede il permesso di accesso al microfono e una pagina servita in HTTPS; GitHub Pages fornisce HTTPS.
 - La disponibilità delle voci per la lettura dipende dal browser e dal dispositivo.
