@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#392052">
+<title>Voce in Testo — CIGO STUDIO</title>
+<style>
+:root{--ink:#30233d;--plum:#392052;--violet:#68448b;--rose:#a33f72;--gold:#edbd59;--line:#e4dbe9;--soft:#f8f2fa;--font-size:30px}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 10% 0%,#eadbf4 0,transparent 36%),radial-gradient(ellipse at 94% 7%,#f8e4ed 0,transparent 30%),linear-gradient(145deg,#f6eff9,#fcfafc 58%);color:var(--ink);font:20px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:980px;margin:auto;padding:20px}
+header{display:flex;align-items:center;justify-content:space-between;gap:14px;background:radial-gradient(ellipse at 80% -20%,#75408c 0,transparent 45%),linear-gradient(115deg,#251237,#392052 62%,#542749);color:white;padding:18px 22px;border-radius:22px;box-shadow:0 12px 28px #39205233;border:1px solid #ffffff24;position:relative;overflow:hidden}
+.brand{display:flex;align-items:center;gap:16px}.logo{width:58px;height:58px;flex:none;border-radius:50% 50% 48% 18%;transform:rotate(-8deg);background:linear-gradient(145deg,#ffdf82,#e6a936);display:grid;place-items:center;box-shadow:0 0 0 5px #ffffff16,0 0 25px #f4cb6a55}.brand h1{font-size:clamp(25px,4vw,34px);line-height:1.1;margin:0}.brand p{margin:6px 0 0;color:#f0e5f5;font-size:17px}.badge{border:1px solid #ffffff66;border-radius:99px;padding:8px 14px;font-size:15px;white-space:nowrap;background:#ffffff0d;letter-spacing:.08em}
+main{display:grid;gap:16px;margin-top:16px}.welcome{background:#fffaf0;border:1px solid #ecdcae;border-radius:18px;padding:18px 22px;color:#43334f}.welcome p{margin:0}.welcome p+p{margin-top:5px;color:#5f5269}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 6px 20px #3920520c}.step-title{display:flex;align-items:center;gap:12px;margin:0 0 14px;font-size:22px;line-height:1.25}.step-number{width:38px;height:38px;display:grid;place-items:center;flex:none;border-radius:50%;background:#f1e8f7;color:#4b2862;font-weight:850;font-size:20px}.settings{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:end}.field label{display:block;font-weight:750;margin:0 0 7px}.field select{width:100%;min-height:58px;border:2px solid #bba8c9;border-radius:13px;padding:11px 14px;font:inherit;color:var(--ink);background:#fff}.font-controls{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.font-label{width:100%;font-weight:750}.font-size{min-width:55px;text-align:center;font-size:17px;font-weight:700}.btn{border:0;border-radius:14px;min-height:58px;padding:13px 19px;font:750 19px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;cursor:pointer;transition:filter .12s,transform .12s;touch-action:manipulation}.btn:hover:not(:disabled){filter:brightness(.96);transform:translateY(-1px)}.btn:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:4px solid #d38aad;outline-offset:3px}.btn:disabled{opacity:.55;cursor:not-allowed}.btn-main{background:#68448b;color:white;box-shadow:0 3px 0 #4e3068}.btn-rose{background:#a33f72;color:white;box-shadow:0 3px 0 #792b52}.btn-soft{background:#f0e8f6;color:#392052;border:2px solid #d7c6e2}.btn-small{min-width:58px;font-size:22px;padding:10px 16px}.btn-row{display:flex;flex-wrap:wrap;gap:12px}.helper{margin:0;color:#5c5065;font-size:17px}.status{display:flex;align-items:flex-start;gap:11px;margin-top:14px;color:#43334f;font-weight:700;min-height:30px}.status-icon{width:14px;height:14px;flex:none;border-radius:50%;background:#9678aa;margin-top:7px}.status-icon.live{background:#b8436e;box-shadow:0 0 0 5px #b8436e22}.status-icon.live{background:#b8436e;box-shadow:0 0 0 5px #b8436e22}.transcript{width:100%;min-height:330px;resize:vertical;border:2px solid #bba8c9;border-radius:16px;padding:19px;background:#fff;color:#20162b;font:var(--font-size)/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}.transcript::placeholder{color:#655c6a;opacity:1}.text-tools{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px}.counter{font-size:16px;color:#50475a}.read-layout{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.read-settings{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.read-settings label{font-weight:700}.read-settings select{min-height:54px;border:2px solid #bba8c9;border-radius:12px;padding:8px 12px;font:inherit;color:var(--ink);background:white}.actions{display:grid;grid-template-columns:1fr 1fr;gap:12px}.actions .btn{width:100%;min-height:64px}.credit{text-align:center;color:#51465c;font-size:15px;padding:12px 8px 18px}.print-credit{display:none;text-align:center;margin-top:24px;font:10pt Arial,sans-serif;color:#333}.credit strong{color:#392052}
+@media(max-width:680px){.wrap{padding:12px}.settings{grid-template-columns:1fr}.badge{display:none}header{padding:15px}.card{padding:16px}.transcript{min-height:280px}.actions{grid-template-columns:1fr}.btn{width:100%}.font-controls .btn{width:auto}.btn-row .btn{flex:1 1 190px}.read-layout{align-items:stretch}.read-settings{width:100%}.read-settings select{flex:1}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+@media print{body{background:white;color:#111;font-size:12pt}.wrap{max-width:none;padding:0}header,.welcome,.settings-card,.dictation-card,.read-card,.export-card,.credit,.text-tools,.step-title,.print-help{display:none!important}.print-credit{display:block!important}.card{border:0;box-shadow:none;padding:0}.transcript{border:0;resize:none;min-height:0;padding:0;background:white;color:#111;font:16pt/1.55 Arial,sans-serif;overflow:visible}.print-title{display:block!important}}
+.print-title{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand">
+    <div class="logo" aria-hidden="true"><svg viewBox="0 0 48 48" width="38" height="38" fill="none"><circle cx="29" cy="7" r="3.5" fill="#29163f"/><path d="M27 12c-4 3-6 7-5 11l5 6-10 5m10-11 9 3 6-7M27 29l-7 11m7-11 10 8" stroke="#29163f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div><h1>Voce in Testo</h1><p>Parla, ascolta e scrivi al tuo ritmo</p></div>
+  </div>
+  <div class="badge">CIGO STUDIO</div>
+</header>
+<main>
+  <section class="welcome" aria-label="Benvenuta">
+    <p><strong>Ciao! Qui puoi dettare un testo e poi ascoltarlo.</strong></p>
+    <p>Fai una cosa alla volta. Puoi fermarti, riprovare o chiedere aiuto quando vuoi.</p>
+  </section>
+
+  <section class="card settings-card">
+    <h2 class="step-title"><span class="step-number">1</span> Scegli la lingua e prepara il testo</h2>
+    <div class="settings">
+      <div class="field"><label for="language">Lingua</label><select id="language"><option value="it-IT">Italiano</option><option value="en-US">English (US)</option><option value="en-GB">English (UK)</option><option value="fr-FR">Français</option><option value="es-ES">Español</option><option value="de-DE">Deutsch</option><option value="pt-PT">Português</option><option value="pt-BR">Português (Brasil)</option><option value="ar-SA">العربية</option><option value="zh-CN">中文（普通话）</option><option value="ja-JP">日本語</option><option value="ru-RU">Русский</option></select></div>
+      <div class="font-controls" aria-label="Dimensione del testo"><span class="font-label">Grandezza delle parole</span><button class="btn btn-soft btn-small" id="fontDown" title="Riduci testo" aria-label="Riduci dimensione del testo">A−</button><button class="btn btn-soft btn-small" id="fontUp" title="Ingrandisci testo" aria-label="Ingrandisci dimensione del testo">A+</button><span id="fontValue" class="font-size" aria-live="polite">30 px</span></div>
+    </div>
+  </section>
+
+  <section class="card dictation-card">
+    <h2 class="step-title"><span class="step-number">2</span> Tocca e inizia a parlare</h2>
+    <p class="helper">Parla con calma. Quando hai finito, tocca “Ho finito”.</p>
+    <div class="btn-row" style="margin-top:14px"><button class="btn btn-main" id="startBtn">🎙️ Inizia a parlare</button><button class="btn btn-soft" id="stopBtn" disabled>Ho finito di parlare</button></div>
+    <div class="status" aria-live="polite"><span class="status-icon" id="liveDot"></span><span id="statusText">Quando vuoi, premi “Inizia a parlare”.</span></div>
+  </section>
+
+  <section class="card">
+    <h2 class="step-title"><span class="step-number">3</span> Ecco il tuo testo</h2>
+    <p class="helper" style="margin-bottom:12px">Puoi correggerlo o aggiungere parole con la tastiera.</p>
+    <label class="print-title" for="transcript" id="printHeading">Il mio testo</label>
+    <textarea class="transcript" id="transcript" placeholder="Le parole appariranno qui. Se preferisci, puoi anche scrivere direttamente." spellcheck="true" aria-label="Il tuo testo"></textarea>
+    <div class="text-tools"><span class="counter" id="counter">0 parole</span><div class="btn-row"><button class="btn btn-soft" id="copyBtn">Copia il testo</button><button class="btn btn-soft" id="clearBtn">Cancella il testo</button></div></div><div class="print-credit">Creato con il supporto di AI · Prof. Marco Cigolotti · CIGO STUDIO</div>
+  </section>
+
+  <section class="card read-card">
+    <h2 class="step-title"><span class="step-number">4</span> Ascolta il tuo testo</h2>
+    <div class="read-layout">
+      <div class="btn-row"><button class="btn btn-rose" id="speakBtn">🔊 Ascolta il testo</button><button class="btn btn-soft" id="pauseBtn">⏸ Pausa</button><button class="btn btn-soft" id="resumeBtn">▶ Riprendi</button><button class="btn btn-soft" id="cancelSpeakBtn">⏹ Ferma</button></div>
+      <div class="read-settings"><label for="rate">Velocità della voce</label><select id="rate"><option value="0.75" selected>Piano piano</option><option value="0.9">Tranquilla</option><option value="1">Normale</option></select></div>
+    </div>
+    <div class="status" aria-live="polite"><span class="status-icon"></span><span id="readStatus">Premi “Ascolta il testo” quando sei pronta.</span></div>
+  </section>
+
+  <section class="card export-card">
+    <h2 class="step-title"><span class="step-number">5</span> Vuoi conservare il testo?</h2>
+    <div class="actions"><button class="btn btn-main" id="wordBtn">⬇ Salva in Word</button><button class="btn btn-soft" id="pdfBtn">🖨 Salva in PDF</button></div>
+    <p class="helper print-help" style="margin-top:10px">Per il PDF, nella finestra di stampa scegli “Salva come PDF”.</p>
+  </section>
+</main>
+<footer class="credit">Creato con il supporto di AI<br><strong>Prof. Marco Cigolotti · CIGO STUDIO</strong></footer>
+</div>
+<script type="module">
+const $=id=>document.getElementById(id);
+const text=$('transcript'), language=$('language');
+let fontSize=30, recognition=null, isListening=false;
+const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+function updateCounter(){const value=text.value.trim();$('counter').textContent=`${value?value.split(/\s+/).length:0} parole`;$('printHeading').textContent=`Il mio testo — ${language.options[language.selectedIndex].text}`}
+function showStatus(message,live=false){$('statusText').textContent=message;$('liveDot').classList.toggle('live',live)}
+function setButtons(){$('startBtn').disabled=!SpeechRecognition||isListening;$('stopBtn').disabled=!isListening}
+function makeRecognition(){
+ if(!SpeechRecognition){showStatus('La dettatura non è disponibile in questo browser. Se puoi, prova con Chrome o Edge aggiornati.',false);$('startBtn').disabled=true;return null}
+ const r=new SpeechRecognition();r.lang=language.value;r.continuous=true;r.interimResults=true;r.maxAlternatives=1;let finalText='';
+ r.onstart=()=>{isListening=true;setButtons();showStatus('Ti ascolto. Prenditi il tempo che ti serve.',true)};
+ r.onresult=e=>{let interim='';for(let i=e.resultIndex;i<e.results.length;i++){const chunk=e.results[i][0].transcript;if(e.results[i].isFinal)finalText+=chunk+' ';else interim+=chunk}const base=text.dataset.dictationBase||'';text.value=base+finalText+interim;updateCounter()};
+ r.onerror=e=>{const message=e.error==='not-allowed'?'Il microfono non è attivo. Un adulto può aiutarti ad abilitarlo nelle impostazioni.':e.error==='no-speech'?'Non ho sentito la voce. Puoi riprovare quando vuoi.':'La dettatura si è fermata. Puoi riprovare quando vuoi.';showStatus(message,false)};
+ r.onend=()=>{if(isListening){try{r.start();return}catch{}}isListening=false;setButtons();text.dataset.dictationBase=text.value;showStatus('Ben fatto. Puoi correggere il testo, ascoltarlo o salvarlo.',false)};
+ return r
+}
+$('startBtn').addEventListener('click',()=>{if(!SpeechRecognition)return;window.speechSynthesis?.cancel();text.dataset.dictationBase=text.value.trim()?text.value.trim()+' ':'';recognition=makeRecognition();if(recognition){try{recognition.start()}catch{showStatus('La dettatura è già attiva.',true)}}});
+$('stopBtn').addEventListener('click',()=>{if(recognition){isListening=false;recognition.stop()}});
+language.addEventListener('change',()=>{if(isListening&&recognition){isListening=false;recognition.stop()}updateCounter()});
+text.addEventListener('input',updateCounter);updateCounter();setButtons();
+function setFont(n){fontSize=Math.max(24,Math.min(48,n));text.style.setProperty('--font-size',fontSize+'px');$('fontValue').textContent=fontSize+' px'}
+$('fontUp').onclick=()=>setFont(fontSize+2);$('fontDown').onclick=()=>setFont(fontSize-2);
+$('clearBtn').onclick=()=>{if(text.value&&!confirm('Vuoi cancellare il testo?'))return;text.value='';text.dataset.dictationBase='';updateCounter();showStatus('Testo cancellato. Quando vuoi, puoi ricominciare.');window.speechSynthesis?.cancel()};
+$('copyBtn').onclick=async()=>{if(!text.value.trim()){showStatus('Non c’è ancora testo da copiare.');return}try{await navigator.clipboard.writeText(text.value);showStatus('Testo copiato. Ben fatto!')}catch{text.select();document.execCommand('copy');showStatus('Testo copiato. Ben fatto!')}};
+$('speakBtn').onclick=()=>{if(!text.value.trim()){$('readStatus').textContent='Prima detta o scrivi qualche parola.';return}if(!('speechSynthesis'in window)){$('readStatus').textContent='La lettura ad alta voce non è disponibile in questo browser.';return}window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text.value);u.lang=language.value;u.rate=Number($('rate').value);u.onstart=()=> $('readStatus').textContent='La voce sta leggendo il tuo testo.';u.onend=()=> $('readStatus').textContent='La lettura è finita. Puoi riascoltare quando vuoi.';u.onerror=()=> $('readStatus').textContent='Non sono riuscita ad avviare la lettura. Puoi riprovare.';window.speechSynthesis.speak(u)};
+$('pauseBtn').onclick=()=>{window.speechSynthesis?.pause();$('readStatus').textContent='Lettura in pausa.'};$('resumeBtn').onclick=()=>{window.speechSynthesis?.resume();$('readStatus').textContent='Lettura ripresa.'};$('cancelSpeakBtn').onclick=()=>{window.speechSynthesis?.cancel();$('readStatus').textContent='Lettura fermata.'};
+$('pdfBtn').onclick=()=>{if(!text.value.trim()){showStatus('Prima scrivi o detta qualche parola.');return}window.print()};
+$('wordBtn').onclick=async()=>{if(!text.value.trim()){showStatus('Prima scrivi o detta qualche parola.');return}const btn=$('wordBtn');btn.disabled=true;btn.textContent='Preparo il documento…';try{const {Document,Packer,Paragraph,TextRun,HeadingLevel}=await import('https://esm.sh/docx@9.5.1');const date=new Intl.DateTimeFormat('it-IT',{dateStyle:'long'}).format(new Date());const paragraphs=text.value.split(/\n+/).filter(Boolean).map(line=>new Paragraph({children:[new TextRun({text:line,size:32})],spacing:{after:180}}));const doc=new Document({sections:[{properties:{page:{margin:{top:1000,right:1000,bottom:1000,left:1000}}},children:[new Paragraph({text:$('printHeading').textContent,heading:HeadingLevel.TITLE}),new Paragraph({children:[new TextRun({text:`Lingua: ${language.options[language.selectedIndex].text} · ${date}`,italics:true,color:'526777'})],spacing:{after:300}}),...paragraphs,new Paragraph({children:[new TextRun({text:'Creato con il supporto di AI · Prof. Marco Cigolotti · CIGO STUDIO',size:18,color:'687985'})],spacing:{before:400}})]}]});const blob=await Packer.toBlob(doc);const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Trascrizione_Voce_in_Testo.docx';a.click();URL.revokeObjectURL(a.href);showStatus('Documento Word salvato. Bravissima!')}catch(err){console.error(err);showStatus('Non riesco a preparare il file Word. Controlla la connessione e riprova.')}finally{btn.disabled=false;btn.textContent='⬇ Salva in Word'}};
+</script>
+</body>
+</html>
