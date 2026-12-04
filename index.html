@@ -15,6 +15,73 @@ header{display:flex;align-items:center;justify-content:space-between;gap:14px;ba
 main{display:grid;gap:16px;margin-top:16px}.welcome{background:#fffaf0;border:1px solid #ecdcae;border-radius:18px;padding:18px 22px;color:#43334f}.welcome p{margin:0}.welcome p+p{margin-top:5px;color:#5f5269}.welcome .status{color:#43334f}.voice-settings{display:grid;grid-template-columns:minmax(220px,1fr) auto;gap:10px;align-items:end;grid-column:1/-1}.voice-settings .field{min-width:0}.voice-help{grid-column:1/-1;font-size:14px;color:#5c5065;margin:0}
 .card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 6px 20px #3920520c}.step-title{display:flex;align-items:center;gap:12px;margin:0 0 14px;font-size:22px;line-height:1.25}.step-number{width:38px;height:38px;display:grid;place-items:center;flex:none;border-radius:50%;background:#f1e8f7;color:#4b2862;font-weight:850;font-size:20px}.settings{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:end}.field label{display:block;font-weight:750;margin:0 0 7px}.field select{width:100%;min-height:58px;border:2px solid #bba8c9;border-radius:13px;padding:11px 14px;font:inherit;color:var(--ink);background:#fff}.font-controls{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.font-label{width:100%;font-weight:750}.font-size{min-width:55px;text-align:center;font-size:17px;font-weight:700}.btn{border:0;border-radius:14px;min-height:58px;padding:13px 19px;font:750 19px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;cursor:pointer;transition:filter .12s,transform .12s;touch-action:manipulation}.btn:hover:not(:disabled){filter:brightness(.96);transform:translateY(-1px)}.btn:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,.editor:focus-visible{outline:4px solid #d38aad;outline-offset:3px}.btn:disabled{opacity:.55;cursor:not-allowed}.btn-main{background:#68448b;color:white;box-shadow:0 3px 0 #4e3068}.btn-rose{background:#a33f72;color:white;box-shadow:0 3px 0 #792b52}.btn-soft{background:#f0e8f6;color:#392052;border:2px solid #d7c6e2}.btn-small{min-width:58px;font-size:22px;padding:10px 16px}.btn-row{display:flex;flex-wrap:wrap;gap:12px}.helper{margin:0;color:#5c5065;font-size:17px}.status{display:flex;align-items:flex-start;gap:11px;margin-top:14px;color:#43334f;font-weight:700;min-height:30px}.status-icon{width:14px;height:14px;flex:none;border-radius:50%;background:#9678aa;margin-top:7px}.status-icon.live{background:#b8436e;box-shadow:0 0 0 5px #b8436e22}.editor{width:100%;min-height:330px;overflow:auto;border:2px solid #bba8c9;border-radius:16px;padding:19px;background:#fff;color:#20162b;font-size:var(--font-size);line-height:1.65;outline:none;overflow-wrap:anywhere}.editor:empty::before{content:attr(data-placeholder);color:#655c6a;pointer-events:none}.editor h2{font-size:1.25em;line-height:1.3;color:#392052}.format-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 12px}.format-tools .btn{min-height:48px;padding:9px 13px;font-size:17px}.format-tools select{min-height:48px;border:2px solid #bba8c9;border-radius:11px;padding:7px 10px;font:inherit;color:var(--ink);background:#fff}.alignment-tools{display:flex;align-items:center;gap:7px;flex-wrap:wrap;width:100%;margin-top:4px}.alignment-tools .btn{min-height:44px;padding:8px 11px;font-size:16px}.toolbar-label{font-size:15px;font-weight:750;width:100%}.text-tools{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px}.counter{font-size:16px;color:#50475a}.read-layout{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.read-settings{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.read-settings label{font-weight:700}.read-settings select{min-height:54px;border:2px solid #bba8c9;border-radius:12px;padding:8px 12px;font:inherit;color:var(--ink);background:white}.actions{display:grid;grid-template-columns:1fr 1fr;gap:12px}.actions .btn{width:100%;min-height:64px}.credit{text-align:center;color:#51465c;font-size:15px;padding:12px 8px 18px}.print-credit{display:none;text-align:center;margin-top:24px;font:10pt Arial,sans-serif;color:#333}.credit strong{color:#392052}
 @media(max-width:680px){.wrap{padding:12px}.settings{grid-template-columns:1fr}.voice-settings{grid-template-columns:1fr}.credits-top{text-align:left;font-size:12px}.credits-top .ai-credit{font-size:12px}.crest{width:56px;height:82px}.brand{gap:10px}header{padding:15px;align-items:flex-start}.card{padding:16px}.editor{min-height:280px}.actions{grid-template-columns:1fr}.btn{width:100%}.font-controls .btn{width:auto}.btn-row .btn{flex:1 1 190px}.read-layout{align-items:stretch}.read-settings{width:100%}.read-settings select{flex:1}}
+/* Interfaccia leggibile e fluida su computer, tablet e telefono. */
+body{font-size:21px}
+.wrap{width:100%;max-width:1120px;padding:clamp(12px,2.2vw,26px)}
+.credits-top{font-size:16px;line-height:1.5}
+.credits-top .ai-credit{font-size:15px}
+.welcome{font-size:21px}
+.voice-help{font-size:19px;line-height:1.5}
+.step-title{font-size:23px}
+.field label,.font-label,.read-settings label{font-size:21px}
+.field select,.read-settings select{font-size:21px;min-height:62px}
+.btn{font-size:20px;min-height:62px}
+.helper{font-size:21px;line-height:1.55}
+.status{font-size:20px;line-height:1.5}
+.font-size,.counter{font-size:18px}
+.format-tools .btn{font-size:18px;min-height:52px}
+.format-tools select{font-size:18px;min-height:52px}
+.toolbar-label{font-size:18px}
+.alignment-tools .btn{font-size:17px;min-height:50px}
+.editor{min-height:clamp(320px,42vh,520px)}
+.credit{font-size:17px}
+@media(max-width:900px){
+ .wrap{padding:16px}
+ .card{padding:18px}
+ .settings{gap:14px}
+ .editor{min-height:clamp(300px,40vh,480px)}
+}
+@media(max-width:760px){
+ .wrap{padding:12px}
+ header{flex-wrap:wrap;align-items:flex-start}
+ .brand{width:100%}
+ .credits-top{max-width:none;width:100%;text-align:left;border-top:1px solid #ffffff3b;padding-top:10px}
+ .settings{grid-template-columns:minmax(0,1fr)}
+ .voice-settings{grid-template-columns:minmax(0,1fr)}
+ .voice-help{font-size:19px}
+ .card{padding:16px}
+ .editor{min-height:clamp(300px,42vh,440px)}
+ .actions{grid-template-columns:minmax(0,1fr)}
+ .read-layout{align-items:stretch}
+ .read-settings{width:100%}
+ .read-settings select{flex:1;min-width:0}
+ .btn-row>.btn{flex:1 1 210px;width:auto}
+ .format-tools>.btn{flex:1 1 145px;width:auto}
+ .alignment-tools .btn{flex:1 1 calc(50% - 8px);width:auto}
+ .alignment-tools .toolbar-label{width:auto}
+ .text-tools{align-items:stretch}
+ .text-tools .btn-row{width:100%}
+ .text-tools .btn-row>.btn{flex:1 1 100%}
+}
+@media(max-width:420px){
+ .wrap{padding:10px}
+ header{padding:14px;border-radius:18px}
+ .brand{gap:9px}
+ .crest{width:50px;height:74px}
+ .brand h1{font-size:clamp(22px,6vw,28px)}
+ .brand p{font-size:16px}
+ .credits-top{font-size:15px}
+ .credits-top .ai-credit{font-size:15px}
+ .welcome,.helper{font-size:20px}
+ .step-title{font-size:21px;gap:9px}
+ .step-number{width:34px;height:34px;font-size:19px}
+ .field label,.font-label,.read-settings label{font-size:20px}
+ .field select,.read-settings select{font-size:20px}
+ .btn{font-size:19px;padding:12px 14px}
+ .format-tools .btn{font-size:17px}
+ .alignment-tools .btn{font-size:16px}
+ .editor{padding:15px;min-height:320px}
+}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 @media print{body{background:white;color:#111;font-size:12pt}.wrap{max-width:none;padding:0}header,.welcome,.settings-card,.dictation-card,.read-card,.export-card,.credit,.text-tools,.format-tools,.step-title,.print-help,.card > .helper{display:none!important}.print-credit{display:block!important}.card{border:0;box-shadow:none;padding:0}.editor{border:0;min-height:0;padding:0;background:white;color:#111;font:16pt/1.55 Arial,sans-serif;overflow:visible}.print-title{display:block!important}}
 .print-title{display:none}
@@ -46,7 +113,7 @@ main{display:grid;gap:16px;margin-top:16px}.welcome{background:#fffaf0;border:1p
   <section class="card dictation-card">
     <h2 class="step-title"><span class="step-number">2</span> Tocca e inizia a parlare</h2>
     <p class="helper">Parla con calma. Quando hai finito, tocca “Ho finito”.</p>
-    <div class="btn-row" style="margin-top:14px"><button class="btn btn-main" id="startBtn">🎙️ Inizia a parlare</button><button class="btn btn-soft" id="stopBtn" disabled>Ho finito di parlare</button></div>
+    <div class="btn-row" style="margin-top:14px"><button class="btn btn-main" id="startBtn">🎙️ Inizia a parlare</button><button class="btn btn-soft" id="stopBtn" aria-label="Ho finito di parlare" disabled>Ho finito</button></div>
     <div class="status" aria-live="polite"><span class="status-icon" id="liveDot"></span><span id="statusText">Quando vuoi, premi “Inizia a parlare”.</span></div>
   </section>
 
