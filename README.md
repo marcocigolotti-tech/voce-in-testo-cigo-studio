@@ -1,6 +1,6 @@
 # Voce in Testo — CIGO STUDIO
 
-Web app multilingue per dettare, scrivere, correggere e ascoltare testi. L’interfaccia accompagna l’utente con passaggi brevi, comandi grandi, caratteri regolabili e una grafica gentile ispirata alla danza.
+Web app multilingue per dettare, scrivere, correggere e ascoltare testi. L’interfaccia accompagna l’utente con passaggi brevi, comandi grandi, caratteri regolabili e una grafica gentile ispirata a uno studio di danza, con nastri, luci morbide e dettagli rosa, lilla e oro.
 
 ## Repository GitHub
 
