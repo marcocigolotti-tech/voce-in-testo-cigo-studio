@@ -6,18 +6,18 @@ Web app multilingue per dettare, scrivere, correggere e ascoltare testi. L’int
 
 **Nome:** `voce-in-testo-cigo-studio`
 
-**Descrizione:** Web app multilingue per dettare, modificare, ascoltare ed esportare testi in Word o PDF. Interfaccia semplice, caratteri grandi regolabili e grafica ispirata alla danza. Creato con il supporto di AI · Prof. Marco Cigolotti · CIGO STUDIO.
+**Descrizione:** Web app per dettare, formattare, ascoltare ed esportare testi in italiano, inglese e francese. Caratteri grandi, scelta vocale e grafica ispirata alla danza. Creato con il supporto di AI · Prof. Marco Cigolotti · CIGO STUDIO.
 
 ## Funzioni
 
-- Messaggio vocale iniziale: «Ciao Sara, oggi che lingua vuoi utilizzare?» e selezione della lingua.
-- Dettatura con scelta manuale della lingua: italiano, inglese (USA e Regno Unito), francese, spagnolo, tedesco, portoghese, arabo, cinese, giapponese e russo.
-- Testo modificabile e formattabile con grassetto, corsivo, sottolineato, titolo, dimensione e colore.
+- Messaggio vocale iniziale: «Ciao Sara, oggi che lingua vuoi utilizzare?»
+- Scelta tra italiano, inglese (Regno Unito) e francese, dal menu o pronunciando la lingua.
+- Scelta e anteprima delle voci disponibili sul dispositivo; l’app preferisce una voce femminile quando riesce a identificarla.
+- Testo modificabile e formattabile: grassetto, corsivo, sottolineato, titolo, dimensione, colore e allineamento a sinistra, centrato, a destra o giustificato.
 - Caratteri grandi: 30 px all’apertura, regolabili da 24 a 48 px.
 - Lettura ad alta voce nella lingua scelta, con velocità lenta, tranquilla o normale e comandi di pausa, ripresa e arresto.
 - Esportazione in Word (`.docx`) con formattazione e stampa o salvataggio in PDF.
-- Schermata guidata con istruzioni brevi, pulsanti grandi e conferme testuali dopo le azioni principali.
-- Impaginazione adattabile a computer, tablet e telefono.
+- Crediti e stemma di Prof. Marco Cigolotti · CIGO STUDIO nella testata e nei documenti.
 
 ## Pubblicazione su GitHub Pages
 
@@ -27,12 +27,11 @@ Web app multilingue per dettare, scrivere, correggere e ascoltare testi. L’int
 
 ## Note d’uso
 
-- Il browser può bloccare la riproduzione audio automatica finché l’utente non tocca la pagina. Per questo la domanda iniziale parte dal pulsante **“Ascolta e scegli la lingua”**.
-- La dettatura è fornita dal browser e il supporto varia in base al browser e al dispositivo. La lingua va scelta manualmente prima di parlare.
-- La dettatura richiede il permesso di accesso al microfono e una pagina servita in HTTPS; GitHub Pages fornisce HTTPS.
-- La disponibilità delle voci per la lettura dipende dal browser e dal dispositivo.
+- La domanda iniziale parte dal pulsante **“Ascolta la domanda”**; poi, per scegliere parlando, premi **“Rispondi a voce”** e dì “Italiano”, “Inglese” o “Francese”. Rimane sempre disponibile il menu da toccare.
+- La dettatura è fornita dal browser e il supporto varia in base al browser e al dispositivo. Il browser può elaborare l’audio tramite il proprio servizio di riconoscimento.
+- La voce da leggere è scelta tra quelle esposte dal dispositivo. La disponibilità, il genere percepito e la naturalezza dipendono dalle voci installate; la scelta “femminile” viene proposta in base al nome della voce quando riconoscibile.
 - Per creare il file Word viene caricata la libreria `docx` da esm.sh, quindi serve una connessione internet. Per il PDF si apre la finestra di stampa del browser: scegli **Salva come PDF**.
-- L’app non salva automaticamente i testi. Il trattamento dell’audio durante la dettatura dipende dal browser e dal relativo servizio di riconoscimento vocale.
+- L’app non salva automaticamente i testi.
 
 ---
 
