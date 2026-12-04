@@ -14,7 +14,8 @@ Web app multilingue per dettare, scrivere, correggere e ascoltare testi. L’int
 - Scelta tra italiano, inglese (Regno Unito) e francese, dal menu o pronunciando la lingua.
 - Scelta e anteprima delle voci disponibili sul dispositivo; l’app preferisce una voce femminile quando riesce a identificarla.
 - Testo modificabile e formattabile: grassetto, corsivo, sottolineato, titolo, dimensione, colore e allineamento a sinistra, centrato, a destra o giustificato.
-- Caratteri grandi: 30 px all’apertura, regolabili da 24 a 48 px.
+- Caratteri grandi: 30 px all’apertura, regolabili da 24 a 48 px. Anche menu, istruzioni, pulsanti e messaggi sono ingranditi per facilitare la lettura.
+- Layout responsive: la larghezza e la disposizione dei comandi si adattano a computer, tablet, iPad e telefono.
 - Lettura ad alta voce nella lingua scelta, con velocità lenta, tranquilla o normale e comandi di pausa, ripresa e arresto.
 - Esportazione in Word (`.docx`) con formattazione e stampa o salvataggio in PDF.
 - Crediti e stemma di Prof. Marco Cigolotti · CIGO STUDIO nella testata e nei documenti.
