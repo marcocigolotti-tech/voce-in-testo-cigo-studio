@@ -16,6 +16,8 @@ Web app multilingue per dettare, scrivere, correggere e ascoltare testi. L’int
 - Testo modificabile e formattabile: grassetto, corsivo, sottolineato, titolo, dimensione, colore e allineamento a sinistra, centrato, a destra o giustificato.
 - Caratteri grandi: 30 px all’apertura, regolabili da 24 a 48 px. Anche menu, istruzioni, pulsanti e messaggi sono ingranditi per facilitare la lettura.
 - Layout responsive: la larghezza e la disposizione dei comandi si adattano a computer, tablet, iPad e telefono.
+- Tre pulsanti grandi per scegliere rapidamente Italiano, English (UK) o Français, anche quando il riconoscimento vocale del telefono non è disponibile.
+- Dizionario mirato di città e Paesi italiani e stranieri, usato per correggere alcune trascrizioni della dettatura.
 - Lettura ad alta voce nella lingua scelta, con velocità lenta, tranquilla o normale e comandi di pausa, ripresa e arresto.
 - Esportazione in Word (`.docx`) con formattazione e stampa o salvataggio in PDF.
 - Galleria di tre opere di Edgar Degas con didascalie e crediti delle immagini.

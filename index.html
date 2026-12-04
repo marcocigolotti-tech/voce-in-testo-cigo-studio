@@ -97,6 +97,9 @@ header::after{content:"";position:absolute;left:9%;right:9%;bottom:2px;height:1p
 .format-tools{padding:12px;border:1px dashed #dac9e5;border-radius:16px;background:linear-gradient(130deg,#fcf9fe,#fff9f6)}
 .editor{border-color:#bba8c9;box-shadow:inset 0 2px 6px #39205208}
 .credit{color:#65536d}
+.language-buttons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.language-choice{min-height:64px;font-size:20px!important}
+.language-choice.active{outline:4px solid #d38aad;outline-offset:2px;background:linear-gradient(135deg,#fff1d2,#f3e5fb);font-weight:850}
 @media(max-width:760px){.dance-art{right:18px;top:10px;bottom:auto;width:92px;height:104px;opacity:.22}.brand,.credits-top{position:relative;z-index:1}}
 @media(max-width:420px){.dance-art{width:72px;height:84px;right:8px;top:8px;opacity:.17}}
 .degas-gallery{background:linear-gradient(135deg,#fffaf1,#fbf6fc);border-color:#e7d5ad}
@@ -111,6 +114,7 @@ header::after{content:"";position:absolute;left:9%;right:9%;bottom:2px;height:1p
 .artwork-credit a{color:#68448b;text-decoration:underline;text-underline-offset:2px}
 @media(max-width:760px){.artworks{grid-template-columns:repeat(2,minmax(0,1fr))}.artwork img{height:210px}}
 @media(max-width:480px){.artworks{grid-template-columns:minmax(0,1fr)}.artwork img{height:240px}}
+@media(max-width:520px){.language-buttons{grid-template-columns:minmax(0,1fr)}.language-choice{width:100%}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 @media print{body{background:white;color:#111;font-size:12pt}.wrap{max-width:none;padding:0}header,.welcome,.settings-card,.dictation-card,.read-card,.export-card,.credit,.text-tools,.format-tools,.step-title,.print-help,.card > .helper{display:none!important}.print-credit{display:block!important}.card{border:0;box-shadow:none;padding:0}.editor{border:0;min-height:0;padding:0;background:white;color:#111;font:16pt/1.55 Arial,sans-serif;overflow:visible}.print-title{display:block!important}}
 .print-title{display:none}
@@ -143,7 +147,7 @@ header::after{content:"";position:absolute;left:9%;right:9%;bottom:2px;height:1p
   <section class="card settings-card">
     <h2 class="step-title"><span class="step-number">1</span> Scegli la lingua e prepara il testo</h2>
     <div class="settings">
-      <div class="field"><label for="language">Lingua</label><select id="language"><option value="it-IT">Italiano</option><option value="en-GB">English (United Kingdom)</option><option value="fr-FR">Français</option></select></div>
+      <div class="field"><label for="language">Lingua</label><select id="language"><option value="it-IT">Italiano</option><option value="en-GB">English (United Kingdom)</option><option value="fr-FR">Français</option></select><div class="language-buttons" role="group" aria-label="Scegli una lingua"><button class="btn btn-soft language-choice active" type="button" data-language="it-IT">🇮🇹 Italiano</button><button class="btn btn-soft language-choice" type="button" data-language="en-GB">🇬🇧 English (UK)</button><button class="btn btn-soft language-choice" type="button" data-language="fr-FR">🇫🇷 Français</button></div></div>
       <div class="font-controls" aria-label="Dimensione del testo"><span class="font-label">Grandezza delle parole</span><button class="btn btn-soft btn-small" id="fontDown" title="Riduci testo" aria-label="Riduci dimensione del testo">A−</button><button class="btn btn-soft btn-small" id="fontUp" title="Ingrandisci testo" aria-label="Ingrandisci dimensione del testo">A+</button><span id="fontValue" class="font-size" aria-live="polite">30 px</span></div><div class="voice-settings"><div class="field"><label for="voiceSelect">Voce per la lettura</label><select id="voiceSelect" aria-label="Scegli una voce"></select></div><button class="btn btn-soft" id="previewVoiceBtn">🔊 Prova la voce</button><p class="voice-help" id="voiceHelp">Le voci disponibili dipendono dal dispositivo. Puoi ascoltare un’anteprima.</p></div>
     </div>
   </section>
@@ -195,6 +199,12 @@ const $=id=>document.getElementById(id);
 const editor=$('editor'),language=$('language'),voiceSelect=$('voiceSelect');
 let fontSize=30,recognition=null,isListening=false,savedRange=null,availableVoices=[];
 const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+const placeDictionary={
+ 'it-IT':[['roma','Roma'],['milano','Milano'],['napoli','Napoli'],['torino','Torino'],['venezia','Venezia'],['firenze','Firenze'],['bologna','Bologna'],['genova','Genova'],['palermo','Palermo'],['catania','Catania'],['bari','Bari'],['parigi','Parigi'],['londra','Londra'],['berlino','Berlino'],['madrid','Madrid'],['new york','New York'],['los angeles','Los Angeles'],['italia','Italia'],['francia','Francia'],['germania','Germania'],['spagna','Spagna'],['inghilterra','Inghilterra'],['regno unito','Regno Unito'],['stati uniti','Stati Uniti'],['america','America']],
+ 'en-GB':[['rome','Rome'],['milan','Milan'],['naples','Naples'],['turin','Turin'],['venice','Venice'],['florence','Florence'],['bologna','Bologna'],['genoa','Genoa'],['palermo','Palermo'],['catania','Catania'],['bari','Bari'],['paris','Paris'],['london','London'],['berlin','Berlin'],['madrid','Madrid'],['new york','New York'],['los angeles','Los Angeles'],['italy','Italy'],['france','France'],['germany','Germany'],['spain','Spain'],['england','England'],['united kingdom','United Kingdom'],['united states','United States'],['america','America']],
+ 'fr-FR':[['rome','Rome'],['milan','Milan'],['naples','Naples'],['turin','Turin'],['turin','Turin'],['venise','Venise'],['florence','Florence'],['bologne','Bologne'],['genes','Gênes'],['palermo','Palerme'],['catane','Catane'],['bari','Bari'],['paris','Paris'],['londres','Londres'],['berlin','Berlin'],['madrid','Madrid'],['new york','New York'],['los angeles','Los Angeles'],['italie','Italie'],['france','France'],['allemagne','Allemagne'],['espagne','Espagne'],['angleterre','Angleterre'],['royaume uni','Royaume-Uni'],['etats unis','États-Unis'],['états unis','États-Unis'],['amerique','Amérique']]
+};
+function correctPlaceNames(text,lang=language.value){let result=text;for(const [spoken,canonical] of (placeDictionary[lang]||[])){const escaped=spoken.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');result=result.replace(new RegExp(`(^|[^\\p{L}])${escaped}(?=$|[^\\p{L}])`,'giu'),`$1${canonical}`)}return result}
 const languageSamples={'it-IT':'Ciao Sara, questa è la voce che leggerà il tuo testo.','en-GB':'Hello Sara, this is the voice that will read your text.','fr-FR':'Bonjour Sara, voici la voix qui lira ton texte.'};
 function textValue(){return editor.innerText.replace(/\u00a0/g,' ').trim()}
 function updateCounter(){const value=textValue();$('counter').textContent=`${value?value.split(/\s+/).length:0} parole`;$('printHeading').textContent=`Il mio testo — ${language.options[language.selectedIndex].text}`}
@@ -220,7 +230,10 @@ function handleLanguageAnswer(transcript){const answer=transcript.toLocaleLowerC
 $('spokenChoiceBtn').addEventListener('click',()=>{if(!SpeechRecognition){$('welcomeStatus').textContent='Il riconoscimento vocale non è disponibile qui. Scegli la lingua dal menu.';return}recognition=new SpeechRecognition();recognition.lang='it-IT';recognition.continuous=false;recognition.interimResults=false;recognition.maxAlternatives=3;$('spokenChoiceBtn').disabled=true;$('welcomeStatus').textContent='Ti ascolto: dì Italiano, Inglese o Francese.';recognition.onresult=e=>handleLanguageAnswer(e.results[0][0].transcript);recognition.onerror=()=>{$('welcomeStatus').textContent='Non sono riuscita a sentire la risposta. Puoi riprovare o usare il menu.';$('spokenChoiceBtn').hidden=false};recognition.onend=()=>{$('spokenChoiceBtn').disabled=false;if(!$('welcomeStatus').textContent.startsWith('Hai scelto'))$('spokenChoiceBtn').hidden=false};try{recognition.start()}catch{$('welcomeStatus').textContent='Puoi scegliere la lingua dal menu.';$('spokenChoiceBtn').disabled=false}});
 $('previewVoiceBtn').addEventListener('click',()=>{const sample=languageSamples[language.value];if(!speak(sample,language.value,.88))$('voiceHelp').textContent='La lettura vocale non è disponibile su questo dispositivo.'});
 window.speechSynthesis?.addEventListener?.('voiceschanged',refreshVoices);refreshVoices();
-language.addEventListener('change',()=>{if(isListening&&recognition){isListening=false;recognition.stop()}refreshVoices();updateCounter()});
+function syncLanguageButtons(){document.querySelectorAll('.language-choice').forEach(button=>{const active=button.dataset.language===language.value;button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active))})}
+function selectLanguage(value){language.value=value;language.dispatchEvent(new Event('change'))}
+document.querySelectorAll('.language-choice').forEach(button=>button.addEventListener('click',()=>selectLanguage(button.dataset.language)));
+language.addEventListener('change',()=>{if(isListening&&recognition){isListening=false;recognition.stop()}refreshVoices();updateCounter();syncLanguageButtons()});syncLanguageButtons();
 function saveSelection(){const selection=window.getSelection();if(selection&&selection.rangeCount&&editor.contains(selection.anchorNode))savedRange=selection.getRangeAt(0).cloneRange()}
 function restoreSelection(){editor.focus();const selection=window.getSelection();if(savedRange&&selection){selection.removeAllRanges();selection.addRange(savedRange)}}
 editor.addEventListener('mouseup',saveSelection);editor.addEventListener('keyup',saveSelection);editor.addEventListener('input',()=>{saveSelection();updateCounter()});
@@ -232,7 +245,7 @@ function makeRecognition(){
  if(!SpeechRecognition){showStatus('La dettatura non è disponibile in questo browser. Se puoi, prova con Chrome o Edge aggiornati.',false);$('startBtn').disabled=true;return null}
  const r=new SpeechRecognition();r.lang=language.value;r.continuous=true;r.interimResults=true;r.maxAlternatives=1;let finalText='',baseHtml=editor.innerHTML;
  r.onstart=()=>{isListening=true;setButtons();showStatus('Ti ascolto. Prenditi il tempo che ti serve.',true)};
- r.onresult=e=>{let interim='';for(let i=e.resultIndex;i<e.results.length;i++){const chunk=e.results[i][0].transcript;if(e.results[i].isFinal)finalText+=chunk+' ';else interim+=chunk}editor.innerHTML=baseHtml;const paragraph=document.createElement('p');paragraph.textContent=finalText+interim;editor.append(paragraph);updateCounter()};
+ r.onresult=e=>{let interim='';for(let i=e.resultIndex;i<e.results.length;i++){const chunk=e.results[i][0].transcript;if(e.results[i].isFinal)finalText+=correctPlaceNames(chunk)+' ';else interim+=chunk}editor.innerHTML=baseHtml;const paragraph=document.createElement('p');paragraph.textContent=finalText+interim;editor.append(paragraph);updateCounter()};
  r.onerror=e=>{const message=e.error==='not-allowed'?'Il microfono non è attivo. Un adulto può aiutarti ad abilitarlo nelle impostazioni.':e.error==='no-speech'?'Non ho sentito la voce. Puoi riprovare quando vuoi.':'La dettatura si è fermata. Puoi riprovare quando vuoi.';showStatus(message,false)};
  r.onend=()=>{if(isListening){try{r.start();return}catch{}}isListening=false;setButtons();showStatus('Ben fatto. Puoi correggere il testo, ascoltarlo o salvarlo.',false)};
  return r
