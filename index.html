@@ -104,6 +104,13 @@ header::after{content:"";position:absolute;left:9%;right:9%;bottom:2px;height:1p
 .dance-intro-art{display:flex;gap:6px;flex:none}
 .dance-intro-art img{width:54px;height:54px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 3px 8px #39205222}
 .dance-intro-text{font-size:19px;line-height:1.35;color:#4b2862}.dance-intro-text strong{display:block;color:#8c2f55;font-size:21px}
+.dance-ribbon{position:absolute;right:18px;top:7px;width:210px;height:92px;opacity:.72;pointer-events:none}
+.dance-shoes{position:absolute;right:18px;bottom:10px;width:128px;height:76px;opacity:.78;pointer-events:none;filter:drop-shadow(0 3px 4px #39205222)}
+.dance-shoes path,.dance-shoes ellipse{vector-effect:non-scaling-stroke}
+.dance-corner{position:absolute;left:-4px;bottom:-6px;width:92px;height:72px;opacity:.55;pointer-events:none}
+.welcome,.card{position:relative;overflow:hidden}
+.dance-gallery-note{display:flex;align-items:center;gap:10px;margin-top:12px;padding:9px 12px;border-radius:12px;background:#fff2f7;color:#733656;font-size:17px}
+.dance-gallery-note::before{content:"🩰";font-size:25px}
 .card:nth-of-type(2){background:linear-gradient(135deg,#fffaf0,#fff7fb)}
 .card:nth-of-type(3){background:linear-gradient(135deg,#f9f4fd,#fff)}
 .card:nth-of-type(4){background:linear-gradient(135deg,#fff5f8,#fff)}
@@ -126,6 +133,7 @@ header::after{content:"";position:absolute;left:9%;right:9%;bottom:2px;height:1p
 @media(max-width:480px){.artworks{grid-template-columns:minmax(0,1fr)}.artwork img{height:240px}}
 @media(max-width:520px){.language-buttons{grid-template-columns:minmax(0,1fr)}.language-choice{width:100%}}
 @media(max-width:520px){.dance-intro{align-items:flex-start}.dance-intro-art img{width:46px;height:46px}.dance-intro-text{font-size:18px}.dance-intro-text strong{font-size:20px}}
+@media(max-width:680px){.dance-ribbon{width:150px;height:68px;right:5px;opacity:.28}.dance-shoes{width:92px;height:56px;right:8px;bottom:8px;opacity:.32}.dance-corner{width:70px;height:54px;opacity:.25}}
 @media print{.dance-intro{display:none!important}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 @media print{body{background:white;color:#111;font-size:12pt}.wrap{max-width:none;padding:0}header,.welcome,.settings-card,.dictation-card,.read-card,.export-card,.credit,.text-tools,.format-tools,.step-title,.print-help,.card > .helper{display:none!important}.print-credit{display:block!important}.card{border:0;box-shadow:none;padding:0}.editor{border:0;min-height:0;padding:0;background:white;color:#111;font:16pt/1.55 Arial,sans-serif;overflow:visible}.print-title{display:block!important}}
@@ -152,6 +160,9 @@ header::after{content:"";position:absolute;left:9%;right:9%;bottom:2px;height:1p
 </header>
 <main>
   <section class="welcome" aria-label="Benvenuta">
+    <svg class="dance-ribbon" viewBox="0 0 220 100" aria-hidden="true"><path d="M4 20c55 54 89-38 131 4 22 22 48 20 80-8" fill="none" stroke="#d58aaa" stroke-width="6" stroke-linecap="round"/><path d="M20 74c44-40 83 21 117-13 25-25 43-19 76 5" fill="none" stroke="#edbd59" stroke-width="4" stroke-linecap="round"/><path d="M175 16c-8 22-4 35 13 48M188 13c-8 22-5 36 11 53" fill="none" stroke="#a33f72" stroke-width="3" stroke-linecap="round"/></svg>
+    <svg class="dance-shoes" viewBox="0 0 150 90" aria-hidden="true"><path d="M20 57c20-5 30-22 42-38 4-5 10-5 13 1 4 8-5 19-9 27-4 9 2 15 15 16l36 3c10 1 15 8 10 12H54c-18 0-31-5-34-13z" fill="#f2a9bf" stroke="#8c2f55" stroke-width="2"/><path d="M77 44c15-7 28-17 39-29M80 48c18-4 32-9 47-20M73 40c8-16 12-24 13-34" fill="none" stroke="#68448b" stroke-width="2" stroke-linecap="round"/><path d="M93 13c12 7 19 18 19 31" fill="none" stroke="#edbd59" stroke-width="2" stroke-linecap="round"/><path d="M27 68c-1 8 5 13 16 15" fill="none" stroke="#fff0f5" stroke-width="3" stroke-linecap="round"/></svg>
+    <svg class="dance-corner" viewBox="0 0 100 80" aria-hidden="true"><path d="M5 70c25-25 16-48 38-59 13-6 28 1 31 14 4 19-20 27-32 19" fill="none" stroke="#b75a83" stroke-width="4" stroke-linecap="round"/><path d="M10 73c26-3 52-1 82-25" fill="none" stroke="#edbd59" stroke-width="3" stroke-linecap="round"/><circle cx="74" cy="15" r="5" fill="#edbd59"/><circle cx="88" cy="28" r="3" fill="#d58aaa"/></svg>
     <div class="dance-intro"><div class="dance-intro-art"><img src="assets/degas-dance-class.jpg" alt="" aria-hidden="true"><img src="assets/degas-ballerine-alla-sbarra.jpg" alt="" aria-hidden="true"><img src="assets/degas-ballerine-sul-palcoscenico.jpg" alt="" aria-hidden="true"></div><div class="dance-intro-text"><strong>Il tuo piccolo studio di danza</strong>Parla con calma: qui le tue parole prendono forma.</div></div>
     <p><strong>Ciao Sara, oggi che lingua vuoi utilizzare?</strong></p>
     <p>Puoi scegliere dal menu oppure rispondere a voce.</p><div class="btn-row" style="margin-top:14px"><button class="btn btn-rose" id="welcomeBtn">🔊 Ascolta la domanda</button><button class="btn btn-main" id="spokenChoiceBtn" hidden>🎙️ Rispondi a voce</button></div><div class="status" aria-live="polite"><span class="status-icon"></span><span id="welcomeStatus">Tocca “Ascolta la domanda” per cominciare.</span></div>
@@ -197,7 +208,7 @@ header::after{content:"";position:absolute;left:9%;right:9%;bottom:2px;height:1p
   </section>
 
   <section class="card degas-gallery" aria-labelledby="galleryTitle">
-    <div class="gallery-intro"><h2 class="step-title" id="galleryTitle">Le ballerine di Degas</h2><p>Una piccola galleria d’arte per ispirare parole e fantasia.</p></div>
+    <div class="gallery-intro"><h2 class="step-title" id="galleryTitle">Le ballerine di Degas</h2><p>Una piccola galleria d’arte per ispirare parole e fantasia.</p><div class="dance-gallery-note">Osserva i movimenti, ascolta le parole e lascia danzare le idee.</div></div>
     <div class="artworks">
       <figure class="artwork"><img src="assets/degas-dance-class.jpg" alt="Ballerine durante una lezione di danza, in un dipinto di Edgar Degas" loading="lazy"><figcaption><strong>La classe di danza · 1874</strong><span class="artwork-credit">Edgar Degas · Metropolitan Museum of Art · CC0 · <a href="https://commons.wikimedia.org/wiki/File:Edgar_Degas_The_Dance_Class.jpg" target="_blank" rel="noopener">Fonte e crediti</a></span></figcaption></figure>
       <figure class="artwork"><img src="assets/degas-ballerine-alla-sbarra.jpg" alt="Due ballerine si esercitano alla sbarra, dipinto di Edgar Degas" loading="lazy"><figcaption><strong>Ballerine alla sbarra · 1877</strong><span class="artwork-credit">Edgar Degas · Metropolitan Museum of Art · CC0 · <a href="https://commons.wikimedia.org/wiki/File:Dancers_Practicing_at_the_Barre_MET_DT840.jpg" target="_blank" rel="noopener">Fonte e crediti</a></span></figcaption></figure>
