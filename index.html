@@ -110,7 +110,8 @@ header::after{content:"";position:absolute;left:9%;right:9%;bottom:2px;height:1p
 .dance-corner{position:absolute;left:-4px;bottom:-6px;width:92px;height:72px;opacity:.55;pointer-events:none}
 .cartoon-dancer{position:absolute;right:4px;bottom:-12px;width:205px;height:235px;opacity:1;pointer-events:none;filter:drop-shadow(0 5px 5px #39205235)}
 .cartoon-dancer *{vector-effect:non-scaling-stroke}
-.intro-ribbons{position:absolute;left:15px;right:15px;bottom:5px;height:38px;pointer-events:none}
+.intro-ribbons{position:absolute;left:15px;right:15px;bottom:4px;height:38px;pointer-events:none;display:flex;align-items:center;justify-content:center;z-index:2;background:linear-gradient(90deg,transparent 0%,#f4c6dc 16%,#fff0c1 50%,#f4c6dc 84%,transparent 100%);border-radius:50%;}
+.ribbon-label{font-size:23px;letter-spacing:10px;color:#8c2f55;text-shadow:0 1px #fff;white-space:nowrap}
 .intro-ribbons svg{width:100%;height:100%;display:block;overflow:visible}
 .welcome,.card{position:relative;overflow:hidden}
 .dance-gallery-note{display:flex;align-items:center;gap:10px;margin-top:12px;padding:9px 12px;border-radius:12px;background:#fff2f7;color:#733656;font-size:17px}
@@ -184,7 +185,7 @@ header::after{content:"";position:absolute;left:9%;right:9%;bottom:2px;height:1p
       <path d="M31 34l-8-7M149 34l8-7" stroke="#edbd59" stroke-width="3" stroke-linecap="round"/>
       <path d="M18 65l3 7 7 3-7 3-3 7-3-7-7-3 7-3zM155 58l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#edbd59"/>
     </svg>
-    <div class="dance-intro"><div class="dance-intro-art"><img src="assets/degas-dance-class.jpg" alt="" aria-hidden="true"><img src="assets/degas-ballerine-alla-sbarra.jpg" alt="" aria-hidden="true"><img src="assets/degas-ballerine-sul-palcoscenico.jpg" alt="" aria-hidden="true"></div><div class="dance-intro-text"><strong>Il tuo piccolo studio di danza</strong>Parla con calma: qui le tue parole prendono forma.</div><div class="intro-ribbons" aria-hidden="true"><svg viewBox="0 0 700 42" preserveAspectRatio="none"><path d="M0 19 C80 2 130 36 210 18 S350 4 430 20 570 37 700 12" fill="none" stroke="#d85d9b" stroke-width="7" stroke-linecap="round"/><path d="M0 30 C95 12 145 43 245 26 S405 12 505 29 610 42 700 22" fill="none" stroke="#edbd59" stroke-width="4" stroke-linecap="round"/><path d="M590 12c18 8 28 16 31 27M610 10c17 10 25 19 27 30" fill="none" stroke="#68448b" stroke-width="3" stroke-linecap="round"/></svg></div></div>
+    <div class="dance-intro"><div class="dance-intro-art"><img src="assets/degas-dance-class.jpg" alt="" aria-hidden="true"><img src="assets/degas-ballerine-alla-sbarra.jpg" alt="" aria-hidden="true"><img src="assets/degas-ballerine-sul-palcoscenico.jpg" alt="" aria-hidden="true"></div><div class="dance-intro-text"><strong>Il tuo piccolo studio di danza</strong>Parla con calma: qui le tue parole prendono forma.</div><div class="intro-ribbons" aria-hidden="true"><span class="ribbon-label">🎀 〰 ✧ 〰 🎀</span></div></div>
     <p><strong>Ciao Sara, oggi che lingua vuoi utilizzare?</strong></p>
     <p>Puoi scegliere dal menu oppure rispondere a voce.</p><div class="btn-row" style="margin-top:14px"><button class="btn btn-rose" id="welcomeBtn">🔊 Ascolta la domanda</button><button class="btn btn-main" id="spokenChoiceBtn" hidden>🎙️ Rispondi a voce</button></div><div class="status" aria-live="polite"><span class="status-icon"></span><span id="welcomeStatus">Tocca “Ascolta la domanda” per cominciare.</span></div>
   </section>
