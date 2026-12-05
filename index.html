@@ -100,7 +100,7 @@ header::after{content:"";position:absolute;left:9%;right:9%;bottom:2px;height:1p
 .language-buttons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
 .language-choice{min-height:64px;font-size:20px!important}
 .language-choice.active{outline:4px solid #d38aad;outline-offset:2px;background:linear-gradient(135deg,#fff1d2,#f3e5fb);font-weight:850}
-.dance-intro{display:flex;align-items:center;gap:14px;margin:0 0 16px;padding:12px 14px;border-radius:16px;background:linear-gradient(100deg,#f7eafa,#fff3df 55%,#fce6ef);border:1px solid #ead3e8;box-shadow:0 4px 12px #9a5c7c12}
+.dance-intro{display:flex;align-items:center;gap:14px;margin:0 0 16px;padding:12px 14px 48px;border-radius:16px;background:linear-gradient(100deg,#f7eafa,#fff3df 55%,#fce6ef);border:1px solid #ead3e8;box-shadow:0 4px 12px #9a5c7c12;position:relative}
 .dance-intro-art{display:flex;gap:6px;flex:none}
 .dance-intro-art img{width:54px;height:54px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 3px 8px #39205222}
 .dance-intro-text{font-size:19px;line-height:1.35;color:#4b2862}.dance-intro-text strong{display:block;color:#8c2f55;font-size:21px}
@@ -108,8 +108,10 @@ header::after{content:"";position:absolute;left:9%;right:9%;bottom:2px;height:1p
 .dance-shoes{position:absolute;right:18px;bottom:10px;width:128px;height:76px;opacity:.78;pointer-events:none;filter:drop-shadow(0 3px 4px #39205222)}
 .dance-shoes path,.dance-shoes ellipse{vector-effect:non-scaling-stroke}
 .dance-corner{position:absolute;left:-4px;bottom:-6px;width:92px;height:72px;opacity:.55;pointer-events:none}
-.cartoon-dancer{position:absolute;right:10px;bottom:-8px;width:156px;height:184px;opacity:.98;pointer-events:none;filter:drop-shadow(0 5px 5px #39205225)}
+.cartoon-dancer{position:absolute;right:4px;bottom:-12px;width:205px;height:235px;opacity:1;pointer-events:none;filter:drop-shadow(0 5px 5px #39205235)}
 .cartoon-dancer *{vector-effect:non-scaling-stroke}
+.intro-ribbons{position:absolute;left:15px;right:15px;bottom:5px;height:38px;pointer-events:none}
+.intro-ribbons svg{width:100%;height:100%;display:block;overflow:visible}
 .welcome,.card{position:relative;overflow:hidden}
 .dance-gallery-note{display:flex;align-items:center;gap:10px;margin-top:12px;padding:9px 12px;border-radius:12px;background:#fff2f7;color:#733656;font-size:17px}
 .dance-gallery-note::before{content:"🩰";font-size:25px}
@@ -135,7 +137,7 @@ header::after{content:"";position:absolute;left:9%;right:9%;bottom:2px;height:1p
 @media(max-width:480px){.artworks{grid-template-columns:minmax(0,1fr)}.artwork img{height:240px}}
 @media(max-width:520px){.language-buttons{grid-template-columns:minmax(0,1fr)}.language-choice{width:100%}}
 @media(max-width:520px){.dance-intro{align-items:flex-start}.dance-intro-art img{width:46px;height:46px}.dance-intro-text{font-size:18px}.dance-intro-text strong{font-size:20px}}
-@media(max-width:680px){.dance-ribbon{width:150px;height:68px;right:5px;opacity:.18}.dance-shoes{width:92px;height:56px;right:8px;bottom:8px;opacity:.18}.dance-corner{width:70px;height:54px;opacity:.18}.cartoon-dancer{width:108px;height:128px;right:2px;bottom:0;opacity:.62}}
+@media(max-width:680px){.dance-ribbon{width:150px;height:68px;right:5px;opacity:.18}.dance-shoes{width:92px;height:56px;right:8px;bottom:8px;opacity:.18}.dance-corner{width:70px;height:54px;opacity:.18}.cartoon-dancer{width:142px;height:164px;right:0;bottom:-2px;opacity:.78}.intro-ribbons{left:10px;right:10px;height:32px}}
 @media print{.dance-intro{display:none!important}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 @media print{body{background:white;color:#111;font-size:12pt}.wrap{max-width:none;padding:0}header,.welcome,.settings-card,.dictation-card,.read-card,.export-card,.credit,.text-tools,.format-tools,.step-title,.print-help,.card > .helper{display:none!important}.print-credit{display:block!important}.card{border:0;box-shadow:none;padding:0}.editor{border:0;min-height:0;padding:0;background:white;color:#111;font:16pt/1.55 Arial,sans-serif;overflow:visible}.print-title{display:block!important}}
@@ -163,6 +165,7 @@ header::after{content:"";position:absolute;left:9%;right:9%;bottom:2px;height:1p
 <main>
   <section class="welcome" aria-label="Benvenuta">
     <svg class="cartoon-dancer" viewBox="0 0 180 210" aria-hidden="true">
+      <defs><linearGradient id="tutuPink" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#ffb7d1"/><stop offset="1" stop-color="#e879ad"/></linearGradient><linearGradient id="leotardViolet" x1="0" x2="1"><stop stop-color="#a56ccc"/><stop offset="1" stop-color="#6c429b"/></linearGradient></defs>
       <path d="M70 25c-18-15-28-2-26 10 1 8 9 12 16 10M110 25c18-15 28-2 26 10-1 8-9 12-16 10" fill="none" stroke="#edbd59" stroke-width="4" stroke-linecap="round"/>
       <path d="M66 31c2-17 43-25 50 2-4-7-10-10-18-9-9 1-18 7-32 7z" fill="#5b345f" stroke="#542749" stroke-width="3"/>
       <circle cx="90" cy="43" r="22" fill="#ffd7c7" stroke="#542749" stroke-width="3"/>
@@ -170,8 +173,8 @@ header::after{content:"";position:absolute;left:9%;right:9%;bottom:2px;height:1p
       <circle cx="82" cy="44" r="2.4" fill="#542749"/><circle cx="98" cy="44" r="2.4" fill="#542749"/>
       <path d="M86 53q5 4 10 0" fill="none" stroke="#d36c79" stroke-width="2" stroke-linecap="round"/>
       <path d="M85 65h10l4 10-9 8-9-8z" fill="#ffd7c7" stroke="#542749" stroke-width="3"/>
-      <path d="M65 76q25-13 50 0l-7 38H72z" fill="#8c5bb3" stroke="#542749" stroke-width="3"/>
-      <path d="M62 105q28 10 56 0l19 17q-18 18-47 15-29 3-47-15z" fill="#f4a8c5" stroke="#542749" stroke-width="3"/>
+      <path d="M65 76q25-13 50 0l-7 38H72z" fill="url(#leotardViolet)" stroke="#542749" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M62 105q28 10 56 0l19 17q-18 18-47 15-29 3-47-15z" fill="url(#tutuPink)" stroke="#542749" stroke-width="3" stroke-linejoin="round"/>
       <path d="M54 111q36 14 72 0M51 118q39 14 78 0" fill="none" stroke="#c95f91" stroke-width="2"/>
       <path d="M72 137l-7 42M108 137l14 38" fill="none" stroke="#ffd7c7" stroke-width="7" stroke-linecap="round"/>
       <path d="M64 178q-7 13-20 13-7 0-8-5 18-5 28-15zM121 174q14 1 23 10 3 6-4 7-14-6-24-12z" fill="#f19ab9" stroke="#542749" stroke-width="3"/>
@@ -181,7 +184,7 @@ header::after{content:"";position:absolute;left:9%;right:9%;bottom:2px;height:1p
       <path d="M31 34l-8-7M149 34l8-7" stroke="#edbd59" stroke-width="3" stroke-linecap="round"/>
       <path d="M18 65l3 7 7 3-7 3-3 7-3-7-7-3 7-3zM155 58l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#edbd59"/>
     </svg>
-    <div class="dance-intro"><div class="dance-intro-art"><img src="assets/degas-dance-class.jpg" alt="" aria-hidden="true"><img src="assets/degas-ballerine-alla-sbarra.jpg" alt="" aria-hidden="true"><img src="assets/degas-ballerine-sul-palcoscenico.jpg" alt="" aria-hidden="true"></div><div class="dance-intro-text"><strong>Il tuo piccolo studio di danza</strong>Parla con calma: qui le tue parole prendono forma.</div></div>
+    <div class="dance-intro"><div class="dance-intro-art"><img src="assets/degas-dance-class.jpg" alt="" aria-hidden="true"><img src="assets/degas-ballerine-alla-sbarra.jpg" alt="" aria-hidden="true"><img src="assets/degas-ballerine-sul-palcoscenico.jpg" alt="" aria-hidden="true"></div><div class="dance-intro-text"><strong>Il tuo piccolo studio di danza</strong>Parla con calma: qui le tue parole prendono forma.</div><div class="intro-ribbons" aria-hidden="true"><svg viewBox="0 0 700 42" preserveAspectRatio="none"><path d="M0 19 C80 2 130 36 210 18 S350 4 430 20 570 37 700 12" fill="none" stroke="#d85d9b" stroke-width="7" stroke-linecap="round"/><path d="M0 30 C95 12 145 43 245 26 S405 12 505 29 610 42 700 22" fill="none" stroke="#edbd59" stroke-width="4" stroke-linecap="round"/><path d="M590 12c18 8 28 16 31 27M610 10c17 10 25 19 27 30" fill="none" stroke="#68448b" stroke-width="3" stroke-linecap="round"/></svg></div></div>
     <p><strong>Ciao Sara, oggi che lingua vuoi utilizzare?</strong></p>
     <p>Puoi scegliere dal menu oppure rispondere a voce.</p><div class="btn-row" style="margin-top:14px"><button class="btn btn-rose" id="welcomeBtn">🔊 Ascolta la domanda</button><button class="btn btn-main" id="spokenChoiceBtn" hidden>🎙️ Rispondi a voce</button></div><div class="status" aria-live="polite"><span class="status-icon"></span><span id="welcomeStatus">Tocca “Ascolta la domanda” per cominciare.</span></div>
   </section>
