@@ -125,6 +125,16 @@ header::after{content:"";position:absolute;left:9%;right:9%;bottom:2px;height:1p
 .text-tools{position:relative}
 .text-tools-dance{width:300px;height:88px;flex:1 1 240px;max-width:320px;object-fit:contain;pointer-events:none;filter:drop-shadow(0 3px 4px #39205220)}
 .read-card .card-dance-stickers{display:none}
+.translation-panel{margin-top:16px;padding:16px;border:2px solid #e6d5eb;border-radius:16px;background:linear-gradient(135deg,#fff8fc,#fffaf0)}
+.translation-title{margin:0 0 8px;color:#5d326f;font-size:21px;font-weight:850}
+.translation-help{margin:0 0 12px;color:#5c5065;font-size:18px}
+.translation-controls{display:flex;align-items:end;gap:12px;flex-wrap:wrap}
+.translation-controls label{display:flex;flex-direction:column;gap:6px;min-width:220px;font-weight:750}
+.translation-controls select{min-height:56px;border:2px solid #bba8c9;border-radius:12px;padding:8px 12px;font:inherit;color:var(--ink);background:#fff}
+.translation-controls .btn{flex:1 1 230px}
+.translation-status{margin:12px 0 0;color:#5c5065;font-size:17px}
+.translation-output{margin-top:12px;min-height:100px;padding:14px;border:2px solid #bba8c9;border-radius:13px;background:#fff;color:#20162b;font-size:var(--font-size);line-height:1.55;white-space:pre-wrap}
+.translation-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
 .intro-ribbons{position:absolute;left:15px;right:15px;bottom:4px;height:38px;pointer-events:none;display:flex;align-items:center;justify-content:center;z-index:2;background:linear-gradient(90deg,transparent 0%,#f4c6dc 16%,#fff0c1 50%,#f4c6dc 84%,transparent 100%);border-radius:50%;}
 .ribbon-label{font-size:23px;letter-spacing:10px;color:#8c2f55;text-shadow:0 1px #fff;white-space:nowrap}
 .intro-ribbons svg{width:100%;height:100%;display:block;overflow:visible}
@@ -156,6 +166,7 @@ header::after{content:"";position:absolute;left:9%;right:9%;bottom:2px;height:1p
 @media(max-width:680px){.dance-ribbon{width:150px;height:68px;right:5px;opacity:.18}.dance-shoes{width:92px;height:56px;right:8px;bottom:8px;opacity:.18}.dance-corner{width:70px;height:54px;opacity:.18}.cartoon-dancer{width:142px;height:164px;right:0;bottom:8px;opacity:.84}.intro-ribbons{left:10px;right:10px;height:32px}.settings-card .settings{padding-left:0}.settings-dancer{position:relative;left:auto;top:auto;width:150px;height:165px;display:block;margin:0 auto 2px}}
 @media(max-width:760px){.card-dance{opacity:.18;right:8px}.settings-pair{width:125px;height:125px;top:56px}.card-dance-trio{width:130px;height:105px;top:48px}.card-dance-stickers{width:135px;height:70px;bottom:8px}.read-card .card-dance-stickers{width:125px;height:62px;top:28px}.export-card .card-dance-trio{width:120px;height:78px}}
 @media(max-width:760px){.settings-card .settings-dancer{width:175px;height:195px;left:auto;top:auto;margin:0 auto 4px}.dictation-stickers{left:53%;right:auto;top:auto;bottom:8px;width:180px;height:58px;opacity:.72;transform:translateX(-50%)}.text-tools{gap:8px}.text-tools-dance{width:190px;height:64px;flex-basis:190px;max-width:220px;opacity:.82}.read-card .card-dance-stickers{display:none}}
+@media(max-width:680px){.translation-panel{padding:13px}.translation-controls{align-items:stretch}.translation-controls label{min-width:100%;font-size:20px}.translation-controls select{width:100%;font-size:20px}.translation-controls .btn{width:100%}.translation-help,.translation-status{font-size:18px}.translation-output{font-size:var(--font-size)}}
 @media print{.dance-intro{display:none!important}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 @media print{body{background:white;color:#111;font-size:12pt}.wrap{max-width:none;padding:0}header,.welcome,.settings-card,.dictation-card,.read-card,.export-card,.credit,.text-tools,.format-tools,.step-title,.print-help,.card > .helper{display:none!important}.print-credit{display:block!important}.card{border:0;box-shadow:none;padding:0}.editor{border:0;min-height:0;padding:0;background:white;color:#111;font:16pt/1.55 Arial,sans-serif;overflow:visible}.print-title{display:block!important}}
@@ -214,7 +225,15 @@ header::after{content:"";position:absolute;left:9%;right:9%;bottom:2px;height:1p
     <div class="format-tools" id="formatTools" role="toolbar" aria-label="Formato del testo"><span class="toolbar-label">Formato</span><button class="btn btn-soft" type="button" data-command="bold" aria-label="Grassetto"><strong>G</strong> Grassetto</button><button class="btn btn-soft" type="button" data-command="italic" aria-label="Corsivo"><em>C</em> Corsivo</button><button class="btn btn-soft" type="button" data-command="underline" aria-label="Sottolineato"><u>S</u> Sottolineato</button><button class="btn btn-soft" type="button" data-command="formatBlock" data-value="h2">Titolo</button><label for="selectedSize" class="toolbar-label" style="width:auto">Dimensione</label><select id="selectedSize" aria-label="Dimensione del testo selezionato"><option value="24">24 px</option><option value="30" selected>30 px</option><option value="36">36 px</option><option value="42">42 px</option><option value="48">48 px</option></select><label for="textColor" class="toolbar-label" style="width:auto">Colore</label><select id="textColor" aria-label="Colore del testo"><option value="#20162b">Viola scuro</option><option value="#392052">Prugna</option><option value="#116176">Verde petrolio</option><option value="#8c2f55">Rosa scuro</option></select><div class="alignment-tools" role="group" aria-label="Allineamento del testo"><span class="toolbar-label" style="width:auto">Allineamento</span><button class="btn btn-soft" type="button" data-command="justifyLeft" aria-label="Allinea a sinistra">← Sinistra</button><button class="btn btn-soft" type="button" data-command="justifyCenter" aria-label="Centra il testo">↔ Centro</button><button class="btn btn-soft" type="button" data-command="justifyRight" aria-label="Allinea a destra">→ Destra</button><button class="btn btn-soft" type="button" data-command="justifyFull" aria-label="Giustifica il testo">☰ Giustifica</button></div></div>
     <label class="print-title" for="editor" id="printHeading">Il mio testo</label>
     <div class="editor" id="editor" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Il tuo testo" data-placeholder="Le parole appariranno qui. Puoi anche scrivere direttamente."></div>
-    <div class="text-tools"><span class="counter" id="counter">0 parole</span><img class="text-tools-dance" src="assets/dance-stickers.webp" alt="Scarpette e nastri di danza" aria-hidden="true"><div class="btn-row"><button class="btn btn-soft" id="copyBtn">Copia il testo</button><button class="btn btn-soft" id="clearBtn">Cancella il testo</button></div></div><div class="print-credit">Creato con il supporto di AI · Prof. Marco Cigolotti · CIGO STUDIO</div>
+    <div class="text-tools"><span class="counter" id="counter">0 parole</span><img class="text-tools-dance" src="assets/dance-stickers.webp" alt="Scarpette e nastri di danza" aria-hidden="true"><div class="btn-row"><button class="btn btn-soft" id="copyBtn">Copia il testo</button><button class="btn btn-soft" id="clearBtn">Cancella il testo</button></div></div>
+    <div class="translation-panel" aria-labelledby="translationTitle">
+      <h3 class="translation-title" id="translationTitle">Traduci il testo — solo su richiesta</h3>
+      <p class="translation-help">Il testo originale resterà invariato. Scegli una lingua e premi il pulsante quando vuoi tradurre.</p>
+      <div class="translation-controls"><label for="translationTarget">Traduci in<select id="translationTarget" aria-label="Lingua di destinazione"><option value="it-IT">🇮🇹 Italiano</option><option value="en-GB" selected>🇬🇧 English (UK)</option><option value="fr-FR">🇫🇷 Français</option></select></label><button class="btn btn-main" id="translateBtn" type="button">🌍 Traduci il testo</button></div>
+      <p class="translation-status" id="translationStatus" aria-live="polite">La traduzione partirà soltanto quando premi il pulsante.</p>
+      <div class="translation-output" id="translationOutput" hidden aria-live="polite"></div>
+      <div class="translation-actions" id="translationActions" hidden><button class="btn btn-soft" id="speakTranslationBtn" type="button">🔊 Ascolta la traduzione</button><button class="btn btn-soft" id="copyTranslationBtn" type="button">Copia la traduzione</button></div>
+    </div><div class="print-credit">Creato con il supporto di AI · Prof. Marco Cigolotti · CIGO STUDIO</div>
   </section>
 
   <section class="card read-card">
@@ -276,6 +295,25 @@ function addInferredQuestionMark(text,lang=language.value){
 }
 const languageSamples={'it-IT':'Ciao Sara, questa è la voce che leggerà il tuo testo.','en-GB':'Hello Sara, this is the voice that will read your text.','fr-FR':'Bonjour Sara, voici la voix qui lira ton texte.'};
 function textValue(){return editor.innerText.replace(/\u00a0/g,' ').trim()}
+const translationCodes={'it-IT':'it','en-GB':'en','fr-FR':'fr'};
+function decodeTranslation(text){const box=document.createElement('textarea');box.innerHTML=text;return box.value}
+async function translateWithMyMemory(text,source,target){
+ const chunks=text.match(/[\s\S]{1,450}(?:\s+|$)/g)||[text]; const translated=[];
+ for(const chunk of chunks){const url=`https://api.mymemory.translated.net/get?q=${encodeURIComponent(chunk)}&langpair=${translationCodes[source]}|${translationCodes[target]}`;const response=await fetch(url);if(!response.ok)throw new Error('translation-network');const data=await response.json();if(!data.responseData?.translatedText)throw new Error('translation-empty');translated.push(decodeTranslation(data.responseData.translatedText))}
+ return translated.join('');
+}
+let lastTranslation={text:'',lang:'en-GB'};
+$('translateBtn').addEventListener('click',async()=>{
+ const original=textValue(),target=$('translationTarget').value,source=language.value;
+ if(!original){$('translationStatus').textContent='Prima detta o scrivi il testo da tradurre.';return}
+ if(source===target){$('translationStatus').textContent='Scegli una lingua diversa da quella del testo originale.';return}
+ const button=$('translateBtn');button.disabled=true;button.textContent='⏳ Traduco…';$('translationStatus').textContent='Sto preparando la traduzione. Attendi qualche secondo.';$('translationOutput').hidden=true;$('translationActions').hidden=true;
+ try{const translated=await translateWithMyMemory(original,source,target);lastTranslation={text:translated,lang:target};$('translationOutput').textContent=translated;$('translationOutput').hidden=false;$('translationActions').hidden=false;$('translationStatus').textContent='Traduzione pronta. Il testo originale non è stato modificato.'}
+ catch(err){console.error(err);$('translationStatus').textContent='Non riesco a tradurre adesso. Controlla la connessione e riprova.'}
+ finally{button.disabled=false;button.textContent='🌍 Traduci il testo'}
+});
+$('speakTranslationBtn').addEventListener('click',()=>{if(lastTranslation.text)speak(lastTranslation.text,lastTranslation.lang,.88)});
+$('copyTranslationBtn').addEventListener('click',async()=>{if(!lastTranslation.text)return;try{await navigator.clipboard.writeText(lastTranslation.text);$('translationStatus').textContent='Traduzione copiata.'}catch{$('translationStatus').textContent='Seleziona la traduzione e copiala manualmente.'}});
 function updateCounter(){const value=textValue();$('counter').textContent=`${value?value.split(/\s+/).length:0} parole`;$('printHeading').textContent=`Il mio testo — ${language.options[language.selectedIndex].text}`}
 function showStatus(message,live=false){$('statusText').textContent=message;$('liveDot').classList.toggle('live',live)}
 function setButtons(){$('startBtn').disabled=!SpeechRecognition||isListening;$('stopBtn').disabled=!isListening}
